@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard - Painel XP</title>
+</head>
+<body>
+  <h1>Dashboard</h1>
+  <p>Logado como: <%= user.username %>#<%= user.discriminator %></p>
+  <a href="/logout">Logout</a>
+
+  <h2>Buscar XP de Usuário</h2>
+  <form action="/dashboard/xp" method="post">
+    <input type="text" name="userId" placeholder="ID do usuário" required/>
+    <button type="submit">Buscar XP</button>
+  </form>
+  <% if (xpData) { %>
+    <pre><%= JSON.stringify(xpData, null, 2) %></pre>
+  <% } %>
+
+  <h2>Alterar Prefixo</h2>
+  <form action="/dashboard/prefix" method="post">
+    <input type="text" name="guildId" placeholder="ID do Servidor" required/>
+    <input type="text" name="prefix" placeholder="Novo Prefixo" required/>
+    <button type="submit">Salvar Prefixo</button>
+  </form>
+  <% if (result && result.message) { %>
+    <p><%= result.message %></p>
+  <% } %>
+
+  <h2>Editar Embed</h2>
+  <form action="/dashboard/embed" method="post">
+    <input type="text" name="guildId" placeholder="ID do Servidor" required/>
+    <input type="text" name="title" placeholder="Título" required/>
+    <input type="text" name="description" placeholder="Descrição" required/>
+    <input type="text" name="color" placeholder="Cor (ex: #FF0000)" required/>
+    <button type="submit">Salvar Embed</button>
+  </form>
+  <% if (embedResult && embedResult.message) { %>
+    <p><%= embedResult.message %></p>
+  <% } %>
+</body>
+</html>

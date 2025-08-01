@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel XP - Login</title>
+</head>
+<body>
+  <% if (!user) { %>
+    <h1>Bem-vindo ao Painel XP</h1>
+    <a href="/login">Login com Discord</a>
+  <% } else { %>
+    <h1>Você já está logado como <%= user.username %></h1>
+    <a href="/dashboard">Ir para Dashboard</a><br/>
+    <a href="/logout">Logout</a>
+  <% } %>
+</body>
+</html>
