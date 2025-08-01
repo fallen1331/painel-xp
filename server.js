@@ -71,7 +71,7 @@ app.get('/dashboard', checkAuth, (req, res) => {
 app.post('/dashboard/xp', checkAuth, async (req, res) => {
   const userId = req.body.userId;
   try {
-    const response = await fetch(\`\${API_URL}/xp/\${userId}\`);
+  const response = await fetch(`${API_URL}/xp/${userId}`);
     const xpData = await response.json();
     res.render('dashboard', { user: req.user, result: null, xpData, embedResult: null });
   } catch (err) {
