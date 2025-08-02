@@ -83,7 +83,7 @@ app.post('/dashboard/xp', checkAuth, async (req, res) => {
 app.post('/dashboard/prefix', checkAuth, async (req, res) => {
   const { guildId, prefix } = req.body;
   try {
-    const response = await fetch(\`\${API_URL}/set-prefix\`, {
+    const response = await fetch(`\${API_URL}/set-prefix`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ guildId, prefix })
@@ -99,7 +99,7 @@ app.post('/dashboard/prefix', checkAuth, async (req, res) => {
 app.post('/dashboard/embed', checkAuth, async (req, res) => {
   const { guildId, title, description, color } = req.body;
   try {
-    const response = await fetch(\`\${API_URL}/edit-embed\`, {
+    const response = await fetch(`\${API_URL}/edit-embed`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ guildId, title, description, color })
@@ -112,4 +112,4 @@ app.post('/dashboard/embed', checkAuth, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(\`Servidor rodando na porta \${PORT}\`));
+app.listen(PORT, () => console.log(`Servidor rodando na porta \${PORT}`));
